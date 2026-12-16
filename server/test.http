@@ -1,0 +1,58 @@
+# @name login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@mediqueue.test",
+  "password": "Admin@123"
+}
+
+###
+
+POST http://localhost:5000/api/admin/hospitals
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "name": "Test Hospital",
+  "city": "Indore",
+  "address": "Test Road",
+  "phone": "0731-1234567",
+  "departments": ["Cardiology", "ENT"]
+}
+
+###
+
+POST http://localhost:5000/api/admin/hospitals
+Content-Type: application/json
+
+{
+  "name": "No Token Hospital",
+  "city": "Indore"
+}
+###
+
+# @name patientLogin
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "patient1@mediqueue.test",
+  "password": "Patient@123"
+}
+
+###
+
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer {{patientLogin.response.body.token}}
+
+###
+
+POST http://localhost:5000/api/admin/hospitals
+Content-Type: application/json
+Authorization: Bearer {{patientLogin.response.body.token}}
+
+{
+  "name": "Patient Should Not Create This",
+  "city": "Indore"
+}
