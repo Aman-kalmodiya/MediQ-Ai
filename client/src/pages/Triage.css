@@ -1,0 +1,80 @@
+.tri {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.tri-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #475569;
+}
+
+.tri-form label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+.tri-form input,
+.tri-form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.tri-form input:focus,
+.tri-form textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.tri-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tri-voice,
+.tri-submit {
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tri-voice {
+  background: #e2e8f0;
+  color: #1f2937;
+}
+
+.tri-submit {
+  flex: 1;
+  background: #2563eb;
+  color: #fff;
+}
+
+.tri-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.tri-error {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+}
+
+.tri-disclaimer {
+  margin-top: 32px;
+  font-size: 14px;
+  color: #b91c1c;
+  text-align: center;
+}

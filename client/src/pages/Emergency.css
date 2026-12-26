@@ -1,0 +1,144 @@
+.emg {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.emg-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #475569;
+}
+
+.emg-title {
+  margin: 0 0 16px;
+  color: #b91c1c;
+}
+
+.emg-call {
+  display: block;
+  padding: 16px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.emg-call:hover {
+  background: #b91c1c;
+}
+
+.emg-form {
+  margin-top: 24px;
+}
+
+.emg-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.emg-input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.emg-input:focus {
+  outline: none;
+  border-color: #dc2626;
+}
+
+.emg-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.emg-voice,
+.emg-submit {
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.emg-voice {
+  background: #e2e8f0;
+  color: #1f2937;
+}
+
+.emg-submit {
+  flex: 1;
+  background: #1f2937;
+  color: #fff;
+}
+
+.emg-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.emg-error {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+}
+
+.emg-result {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+}
+
+.emg-result-title {
+  margin: 0 0 8px;
+}
+
+.emg-meta {
+  font-size: 14px;
+  color: #475569;
+}
+
+.emg-low {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.emg-medium {
+  border-color: #ca8a04;
+  background: #fefce8;
+}
+
+.emg-high {
+  border-color: #ea580c;
+  background: #fff7ed;
+}
+
+.emg-emergency {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.emg-result .emg-call {
+  margin-top: 12px;
+}
+
+.emg-disclaimer {
+  margin-top: 32px;
+  font-size: 14px;
+  color: #b91c1c;
+  text-align: center;
+}

@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import api from '../services/api.js';
+import VoiceButton from '../components/VoiceButton.jsx';
+import TriageResult from '../components/TriageResult.jsx';
+import './Triage.css';
+
+export default function Triage() {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [symptoms, setSymptoms] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setResult(null);
+
+    if (name.trim().length < 2) return setError('Please enter your name.');
+    if (!/^[6-9]\d{9}$/.test(phone.trim())) return setError('Enter a valid 10-digit mobile number.');
+    if (symptoms.trim().length < 3) return setError('Please describe your symptoms.');
+
+    setLoading(true);
+    try {
+      const { data } = await api.post('/triage/guest', { name, phone, symptoms });
+      setResult(data);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="tri">
+      <Link to="/" className="tri-back">
+        ← Back
+      </Link>
+      <h1>Check your symptoms</h1>
+
+      <form onSubmit={handleSubmit} className="tri-form">
+        <label htmlFor="name">Name</label>
+        <input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+
+        <label htmlFor="phone">Mobile number</label>
+        <input
+          id="phone"
+          inputMode="numeric"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+          maxLength={10}
+        />
+
+        <label htmlFor="symptoms">What are your symptoms? / Aapko kya takleef hai?</label>
+        <textarea
+          id="symptoms"
+          rows={4}
+          maxLength={1000}
+          value={symptoms}
+          onChange={(e) => setSymptoms(e.target.value)}
+          placeholder="Example: fever and cough for 3 days / 3 din se bukhar aur khansi"
+        />
+
+        <div className="tri-row">
+          <VoiceButton
+            className="tri-voice"
+            onError={setError}
+            onText={(text) => {
+              setError('');
+              setSymptoms((prev) => (prev ? `${prev} ${text}` : text));
+            }}
+          />
+          <button type="submit" className="tri-submit" disabled={loading}>
+            {loading ? 'Checking...' : 'Check urgency'}
+          </button>
+        </div>
+      </form>
+
+      {error && <p className="tri-error">{error}</p>}
+      {result && <TriageResult result={result} />}
+
+      <p className="tri-disclaimer">This is not medical advice. In an emergency call 108.</p>
+    </main>
+  );
+}

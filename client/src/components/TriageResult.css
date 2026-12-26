@@ -1,0 +1,48 @@
+.tr {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+}
+
+.tr-title {
+  margin: 0 0 8px;
+}
+
+.tr-meta {
+  font-size: 14px;
+  color: #475569;
+}
+
+.tr-low {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.tr-medium {
+  border-color: #ca8a04;
+  background: #fefce8;
+}
+
+.tr-high {
+  border-color: #ea580c;
+  background: #fff7ed;
+}
+
+.tr-emergency {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.tr-call {
+  display: block;
+  margin-top: 12px;
+  padding: 14px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 10px;
+}
