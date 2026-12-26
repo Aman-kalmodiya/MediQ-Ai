@@ -53,8 +53,7 @@ async function askGemini(symptoms) {
     }),
     signal: AbortSignal.timeout(10000),
   });
-
-  if (!res.ok) throw new Error(`Gemini request failed with status ${res.status}`);
+  if (!res.ok) throw new Error(`Gemini request failed with status ${res.status} (model: ${geminiModel})`);
 
   const data = await res.json();
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;

@@ -56,3 +56,42 @@ Authorization: Bearer {{patientLogin.response.body.token}}
   "name": "Patient Should Not Create This",
   "city": "Indore"
 }
+###
+
+POST http://localhost:5000/api/triage/emergency
+Content-Type: application/json
+
+{
+  "symptoms": "mere pita behosh ho gaye hain"
+}
+
+###
+
+POST http://localhost:5000/api/triage/emergency
+Content-Type: application/json
+
+{
+  "symptoms": "kal se bukhar hai aur badan dard ho raha hai"
+}
+
+###
+
+POST http://localhost:5000/api/triage/guest
+Content-Type: application/json
+
+{
+  "name": "Test Guest",
+  "phone": "9876543210",
+  "symptoms": "my child has cough and cold for 3 days"
+}
+
+###
+
+POST http://localhost:5000/api/triage/guest
+Content-Type: application/json
+
+{
+  "name": "T",
+  "phone": "123",
+  "symptoms": "hi"
+}
