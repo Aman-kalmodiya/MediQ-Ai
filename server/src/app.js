@@ -21,7 +21,7 @@ app.use('/api/hospitals', require('./routes/hospitalRoutes'));
 app.use('/api/doctors', require('./routes/doctorRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/triage', require('./routes/triageRoutes'));
-
+app.use('/api/appointments', require('./routes/appointmentRoutes'));
 app.use(notFound);
 app.use(errorHandler);
 

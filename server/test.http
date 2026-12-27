@@ -95,3 +95,37 @@ Content-Type: application/json
   "phone": "123",
   "symptoms": "hi"
 }
+
+###
+
+# @name doctors
+GET http://localhost:5000/api/doctors?department=General%20Medicine
+
+###
+
+# @name patientLogin2
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "patient2@mediqueue.test",
+  "password": "Patient@123"
+}
+
+###
+
+# @name booking
+POST http://localhost:5000/api/appointments
+Content-Type: application/json
+Authorization: Bearer {{patientLogin2.response.body.token}}
+
+{
+  "doctorId": "{{doctors.response.body.$[0]._id}}",
+  "slotId": "{{doctors.response.body.$[0].slots[0]._id}}",
+  "symptoms": "kal se bukhar aur gale me dard hai"
+}
+
+###
+
+GET http://localhost:5000/api/appointments/my
+Authorization: Bearer {{patientLogin2.response.body.token}}

@@ -70,7 +70,7 @@ const saveLog = async (symptoms, result) => {
   }
 };
 
-async function triage(symptoms) {
+async function triage(symptoms, { log = true } = {}) {
   if (hasEmergencyKeyword(symptoms)) {
     const result = {
       department: 'General Medicine',
@@ -78,7 +78,7 @@ async function triage(symptoms) {
       reason: 'Emergency warning sign found. Go to the Emergency Department now and call 108.',
       source: 'keyword',
     };
-    await saveLog(symptoms, result);
+      if (log) await saveLog(symptoms, result);
     return { ...result, isEmergency: true };
   }
 
@@ -96,7 +96,7 @@ async function triage(symptoms) {
     source = 'fallback';
   }
 
-  await saveLog(symptoms, result);
+    if (log) await saveLog(symptoms, result);
   return { ...result, isEmergency: result.urgency === 'emergency', source };
 }
 
