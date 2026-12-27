@@ -4,6 +4,7 @@ const { triage } = require('../services/triage');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { isPhone, isNonEmpty, collect } = require('../utils/validate');
+const { broadcastQueue } = require('../services/queue');
 
 async function claimSlot(doctorId, slotId) {
   const doctor = await Doctor.findOneAndUpdate(
@@ -45,7 +46,8 @@ async function createAppointment({ doctorId, slotId, symptoms, who }) {
       aiReason: result.reason,
       tokenNumber: bookedToday + 1,
     });
-
+    
+    broadcastQueue(doctorId, slot.date).catch((err) => console.error('Broadcast failed:', err.message));
     return { appointment, doctorName: doctor.name, department: doctor.department };
   } catch (err) {
     await releaseSlot(doctorId, slotId);
