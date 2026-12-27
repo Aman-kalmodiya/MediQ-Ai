@@ -52,3 +52,27 @@
 .triage-button:hover {
   background: #1d4ed8;
 }
+
+.home-auth {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #475569;
+}
+
+.home-auth a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.home-logout {
+  padding: 6px 12px;
+  font-size: 14px;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
