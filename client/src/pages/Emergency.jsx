@@ -1,44 +1,15 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api.js';
+import VoiceButton from '../components/VoiceButton.jsx';
+import TriageResult from '../components/TriageResult.jsx';
 import './Emergency.css';
-
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 export default function Emergency() {
   const [symptoms, setSymptoms] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-  const [listening, setListening] = useState(false);
-  const recognitionRef = useRef(null);
-
-  const toggleVoice = () => {
-    if (listening) {
-      recognitionRef.current?.stop();
-      return;
-    }
-    if (!SpeechRecognition) {
-      setError('Voice input is not supported in this browser. Please type.');
-      return;
-    }
-    setError('');
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'hi-IN';
-    recognition.interimResults = false;
-    recognition.onstart = () => setListening(true);
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => {
-      setListening(false);
-      setError('Could not hear you. Please try again or type.');
-    };
-    recognition.onresult = (event) => {
-      const spoken = event.results[0][0].transcript;
-      setSymptoms((prev) => (prev ? `${prev} ${spoken}` : spoken));
-    };
-    recognitionRef.current = recognition;
-    recognition.start();
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -60,9 +31,6 @@ export default function Emergency() {
       setLoading(false);
     }
   };
-
-  const triage = result?.triage;
-  const action = result?.action;
 
   return (
     <main className="emg">
@@ -91,9 +59,14 @@ export default function Emergency() {
         />
 
         <div className="emg-row">
-          <button type="button" className="emg-voice" onClick={toggleVoice}>
-            {listening ? 'Stop' : 'Speak'}
-          </button>
+          <VoiceButton
+            className="emg-voice"
+            onError={setError}
+            onText={(text) => {
+              setError('');
+              setSymptoms((prev) => (prev ? `${prev} ${text}` : text));
+            }}
+          />
           <button type="submit" className="emg-submit" disabled={loading}>
             {loading ? 'Checking...' : 'Check urgency'}
           </button>
@@ -101,22 +74,7 @@ export default function Emergency() {
       </form>
 
       {error && <p className="emg-error">{error}</p>}
-
-      {result && (
-        <section className={`emg-result emg-${triage.urgency}`}>
-          <h2 className="emg-result-title">{action.message}</h2>
-          <p>{triage.reason}</p>
-          <p className="emg-meta">
-            Suggested department: <strong>{triage.department}</strong> | Urgency:{' '}
-            <strong>{triage.urgency}</strong>
-          </p>
-          {action.callNumber && (
-            <a href={`tel:${action.callNumber}`} className="emg-call">
-              Call {action.callNumber}
-            </a>
-          )}
-        </section>
-      )}
+      {result && <TriageResult result={result} />}
 
       <p className="emg-disclaimer">This is not medical advice. In an emergency call 108.</p>
     </main>
