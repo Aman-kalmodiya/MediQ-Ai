@@ -4,6 +4,8 @@ import Emergency from './pages/Emergency.jsx';
 import Triage from './pages/Triage.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import Doctors from './pages/Doctors.jsx';
+import BookingSuccess from './pages/BookingSuccess.jsx';
 
 export default function App() {
   return (
@@ -13,6 +15,8 @@ export default function App() {
       <Route path="/triage" element={<Triage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/doctors" element={<Doctors />} />
+      <Route path="/booking-success" element={<BookingSuccess />} />
     </Routes>
   );
 }

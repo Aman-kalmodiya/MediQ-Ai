@@ -1,0 +1,102 @@
+.doc {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 140px;
+}
+
+.doc-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #475569;
+}
+
+.doc-filters {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.doc-filters select {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.doc-card {
+  margin-top: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.doc-meta {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.doc-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doc-slot {
+  padding: 8px 14px;
+  font-size: 14px;
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.doc-slot-active {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.doc-error {
+  padding: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+}
+
+.doc-confirm {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 14px 20px;
+  text-align: center;
+  background: #fff;
+  border-top: 2px solid #cbd5e1;
+}
+
+.doc-confirm p {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.doc-confirm-btn {
+  width: 100%;
+  max-width: 600px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #16a34a;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.doc-confirm-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

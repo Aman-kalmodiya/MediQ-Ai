@@ -1,0 +1,45 @@
+.bs {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.bs-token {
+  margin: 24px 0;
+  padding: 24px;
+  background: #f0fdf4;
+  border: 2px solid #16a34a;
+  border-radius: 16px;
+}
+
+.bs-token span {
+  display: block;
+  color: #475569;
+}
+
+.bs-token strong {
+  font-size: 64px;
+  color: #15803d;
+}
+
+.bs-meta {
+  font-size: 14px;
+  color: #475569;
+}
+
+.bs-home {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  color: #fff;
+  background: #2563eb;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.bs-disclaimer {
+  margin-top: 32px;
+  font-size: 14px;
+  color: #b91c1c;
+}

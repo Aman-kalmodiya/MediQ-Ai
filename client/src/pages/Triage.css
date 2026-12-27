@@ -78,3 +78,19 @@
   color: #b91c1c;
   text-align: center;
 }
+.tri-book {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #16a34a;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tri-book:hover {
+  background: #15803d;
+}
