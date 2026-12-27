@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import api from '../services/api.js';
 import VoiceButton from '../components/VoiceButton.jsx';
 import TriageResult from '../components/TriageResult.jsx';
+import NearbyHospitals from '../components/NearbyHospitals.jsx';
 import './Emergency.css';
 
 export default function Emergency() {
@@ -74,7 +75,11 @@ export default function Emergency() {
       </form>
 
       {error && <p className="emg-error">{error}</p>}
-      {result && <TriageResult result={result} />}
+      {result && (
+        <TriageResult result={result}>
+          {result.action.type !== 'normal' && <NearbyHospitals />}
+        </TriageResult>
+      )}
 
       <p className="emg-disclaimer">This is not medical advice. In an emergency call 108.</p>
     </main>

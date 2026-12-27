@@ -1,0 +1,41 @@
+.nh {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #fca5a5;
+}
+
+.nh-title {
+  margin: 0 0 10px;
+}
+
+.nh-select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.nh-card {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.nh-address {
+  margin: 4px 0 8px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.nh-call {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #1f2937;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+}
