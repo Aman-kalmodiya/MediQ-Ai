@@ -1,0 +1,125 @@
+.dd {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.dd-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dd-logout {
+  padding: 6px 12px;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dd-meta {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.dd-live {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #15803d;
+  background: #dcfce7;
+  border-radius: 999px;
+}
+
+.dd-offline {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.dd-error {
+  padding: 12px;
+  color: #991b1b;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+.dd-card {
+  margin-top: 14px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-left-width: 6px;
+  border-radius: 12px;
+}
+
+.dd-border-emergency { border-left-color: #dc2626; }
+.dd-border-high { border-left-color: #ea580c; }
+.dd-border-medium { border-left-color: #ca8a04; }
+.dd-border-low { border-left-color: #16a34a; }
+
+.dd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dd-tag {
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.dd-tag-emergency { background: #dc2626; }
+.dd-tag-high { background: #ea580c; }
+.dd-tag-medium { background: #ca8a04; }
+.dd-tag-low { background: #16a34a; }
+
+.dd-symptoms {
+  margin: 6px 0;
+}
+
+.dd-ai {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.dd-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dd-btn {
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dd-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.dd-start { background: #2563eb; }
+.dd-done { background: #16a34a; }
+.dd-cancel { background: #64748b; }
+
+.dd-disclaimer {
+  margin-top: 32px;
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+}

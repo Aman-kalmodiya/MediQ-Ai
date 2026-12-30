@@ -11,6 +11,7 @@ export default function Home() {
         {loading ? null : user ? (
           <>
             <span>Hi, {user.name} ({user.role})</span>
+                      {user.role === 'doctor' && <Link to="/doctor">Dashboard</Link>}
             <button type="button" className="home-logout" onClick={logout}>
               Logout
             </button>

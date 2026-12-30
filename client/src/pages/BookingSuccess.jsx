@@ -32,6 +32,10 @@ export default function BookingSuccess() {
       </p>
       <p className="bs-meta">Urgency noted by AI: {appointment.aiUrgency}</p>
 
+      <Link to={`/token/${appointment._id}`} className="bs-home">
+        Track live queue
+      </Link>
+      <br />
       <Link to="/" className="bs-home">
         Back to home
       </Link>

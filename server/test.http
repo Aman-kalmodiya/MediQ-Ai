@@ -172,3 +172,15 @@ Authorization: Bearer {{doctor1Login.response.body.token}}
 
 GET http://localhost:5000/api/queue/my
 Authorization: Bearer {{patientLogin2.response.body.token}}
+
+###
+
+POST http://localhost:5000/api/appointments
+Content-Type: application/json
+Authorization: Bearer {{patientLogin2.response.body.token}}
+
+{
+  "doctorId": "{{doctors.response.body.$[0]._id}}",
+  "slotId": "{{doctors.response.body.$[0].slots[1]._id}}",
+  "symptoms": "mere pita behosh ho gaye hain"
+}

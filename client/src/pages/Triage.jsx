@@ -15,7 +15,7 @@ export default function Triage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-
+  const [checked, setChecked] = useState('');
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -33,6 +33,7 @@ export default function Triage() {
         ? await api.post('/triage', { symptoms })
         : await api.post('/triage/guest', { name, phone, symptoms });
       setResult(data);
+      setChecked(symptoms);
     } catch (err) {
       setError(err.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
@@ -44,7 +45,7 @@ export default function Triage() {
     navigate('/doctors', {
       state: {
         department: result.triage.department,
-        symptoms,
+          symptoms: checked,
         guest: user ? null : { name: name.trim(), phone: phone.trim() },
       },
     });

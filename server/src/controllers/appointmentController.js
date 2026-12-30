@@ -28,7 +28,9 @@ async function createAppointment({ doctorId, slotId, symptoms, who }) {
 
   try {
     const result = await triage(symptoms, { log: false });
-
+      if (result.isEmergency) {
+      throw new AppError(400, 'This looks like an emergency. Please go to the Emergency Department or call 108.');
+    }
     const bookedToday = await Appointment.countDocuments({
       doctorId,
       'slot.date': slot.date,
