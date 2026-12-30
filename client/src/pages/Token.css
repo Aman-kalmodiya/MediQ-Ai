@@ -1,0 +1,64 @@
+.tok {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.tok-live {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #15803d;
+  background: #dcfce7;
+  border-radius: 999px;
+}
+
+.tok-offline {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.tok-card {
+  padding: 24px;
+  background: #f0fdf4;
+  border: 2px solid #16a34a;
+  border-radius: 16px;
+}
+
+.tok-card span {
+  display: block;
+  color: #475569;
+}
+
+.tok-card strong {
+  font-size: 64px;
+  color: #15803d;
+}
+
+.tok-status {
+  margin: 20px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tok-meta {
+  color: #475569;
+}
+
+.tok-note {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.tok-home {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 20px;
+  color: #fff;
+  background: #2563eb;
+  border-radius: 10px;
+  font-weight: 600;
+}
